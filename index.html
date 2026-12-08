@@ -401,22 +401,7 @@ nav a.cur::after{width:100%}
 @media(max-width:820px){.kpis{grid-template-columns:1fr 1fr}}
 /* ===== poll case ===== */
 .pl-kpis .kpi .n{white-space:nowrap}
-.pl-sets .pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:18px}
-.pl-sets figure{position:relative;margin:0;background:#1a141e;cursor:zoom-in;overflow:hidden;border:1.5px solid var(--ink);aspect-ratio:1;transition:transform .25s}
-.pl-sets figure:hover{transform:translateY(-3px) rotate(-.6deg)}
-.pl-sets figure img{width:100%;height:100%;object-fit:cover;display:block}
-.pl-sets figure i{position:absolute;left:6px;top:6px;font-style:normal;font-family:'Special Elite',monospace;font-size:.68rem;background:var(--card);border:1px solid var(--ink);padding:1px 6px}
-.pl-sets .pl-sum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:16px}
-.pl-sets .pl-sum b{font-family:'Caveat',cursive;font-size:2.2rem;line-height:1;color:var(--lilac-deep)}
-.pl-sets[data-v="A"] .pl-sum b{color:var(--sA)}
-.pl-aud{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.pl-aud h4{font-family:'Special Elite',monospace;font-size:.74rem;letter-spacing:.06em;margin-bottom:12px;font-weight:400}
-.pl-aud .r{display:grid;grid-template-columns:96px 1fr 38px;align-items:center;gap:10px;font-size:.84rem;margin-bottom:8px}
-.pl-aud .r .t{height:12px;background:rgba(43,39,34,.09)}
-.pl-aud .r .t i{display:block;height:100%;width:0;background:var(--lilac-deep);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.pl-aud .r b{font-weight:600;text-align:right;font-family:'Special Elite',monospace;font-size:.78rem}
-@media(max-width:820px){.pl-aud{grid-template-columns:1fr}}
-.pl-q{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.pl-q{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
 .pl-q h4{font-family:'Caveat',cursive;font-size:1.9rem;line-height:1;margin-bottom:14px}
 .pl-q h4 i{font-style:normal;display:inline-block;width:12px;height:12px;margin-right:8px;border-radius:50%}
 .pl-q blockquote{text-wrap:pretty;background:var(--card);border:1.5px solid var(--ink);box-shadow:3px 4px 0 var(--ink);padding:16px 18px;margin-bottom:16px;font-size:.95rem;line-height:1.55}
@@ -1603,9 +1588,7 @@ function rbar(x,y,w,h,r){r=Math.min(r,h,w/2);return `M${x},${y+h}V${y+r}Q${x},${
 const POLL={
   q:{B:[{en:'the dark colors are easier on the eyes and the pictures look more professional as opposed to the light colored ones.',pt:'as cores escuras são mais agradáveis aos olhos e as fotos parecem mais profissionais do que as de cores claras.',who:'35–44'},
         {en:'the print on each slide is in bold capital letters, making it much easier for me to see and read.',pt:'o texto de cada slide está em letras maiúsculas e em negrito, o que deixa tudo muito mais fácil de ver e de ler.',who:'45–54'},
-        {en:'the images are more lifestyle oriented which I can related to while the other image is more scientific and clinical.',pt:'as imagens são mais voltadas ao estilo de vida, com o qual eu me identifico, enquanto a outra é mais científica e clínica.',who:'45–54',trim:true}],
-     A:[{en:'People don\'t want to just see heat and lights not knowing how it physiologically helps our pain or discomfort.',pt:'As pessoas não querem só ver calor e luzes sem saber como isso ajuda fisicamente a dor ou o desconforto.',who:'66+'},
-        {en:'the added soft blue in the lower images makes it seem more therapeutic and relaxing',pt:'o azul suave nas imagens de baixo faz o produto parecer mais terapêutico e relaxante',who:'35–44'}]}
+        {en:'the images are more lifestyle oriented which I can related to while the other image is more scientific and clinical.',pt:'as imagens são mais voltadas ao estilo de vida, com o qual eu me identifico, enquanto a outra é mais científica e clínica.',who:'45–54',trim:true}]}
 };
 function pollHTML(p,l){
   const T=(pt,en)=>l==='en'?en:pt;
@@ -1617,7 +1600,7 @@ function pollHTML(p,l){
       ${kpi('0%',T('PREFERIRAM O SET B','PICKED SET B'),T('94 de 151 votos','94 of 151 votes'),'data-to="62.25" data-dec="0" data-suf="%"')}
       ${kpi('0%',T('CERTEZA ESTATÍSTICA','STATISTICAL CERTAINTY'),T('segundo a plataforma','per the platform'),'data-to="99.67" data-dec="2" data-suf="%"')}
       ${kpi('+0%',T('B ESCOLHIDO A MAIS QUE A','B CHOSEN OVER A'),T('94 votos contra 57','94 votes vs 57'),'data-to="64.9" data-dec="0" data-suf="%" data-pre="+"')}
-      ${kpi('0',T('CONSUMIDORAS','SHOPPERS'),T('todas mulheres, 78% Prime','all women, 78% Prime'),'data-to="151" data-dec="0"')}
+      ${kpi('0',T('CONSUMIDORAS','SHOPPERS'),T('plataforma ProductPinion','ProductPinion platform'),'data-to="151" data-dec="0"')}
     </div>
   </div>
 
@@ -1649,39 +1632,19 @@ function pollHTML(p,l){
   </div>
 
   <div class="ab-sec">
-    <h3 class="ab-h">${T('8 imagens contra 9','8 images against 9')}</h3>
-    <div class="ab-box count-row" id="pl-cnt">
-      <div class="grp"><div class="k"><i style="background:var(--sA)"></i>SET A<b>8</b></div><div class="sq sq9">${p.setA.map((n,i)=>`<img data-zoom="imagens/web/${n}.webp" src="imagens/thumbs/${n}-600.webp" alt="" loading="lazy" style="transition-delay:${i*.06}s;cursor:zoom-in">`).join('')}${'<span class="empty"></span>'}</div></div>
-      <div class="grp"><div class="k"><i style="background:var(--sB)"></i>SET B<b>9</b></div><div class="sq sq9">${p.setB.map((n,i)=>`<img data-zoom="imagens/web/${n}.webp" src="imagens/thumbs/${n}-600.webp" alt="" loading="lazy" style="transition-delay:${.35+i*.05}s;cursor:zoom-in">`).join('')}</div></div>
-    </div>
-  </div>
-
-  <div class="ab-sec">
     <h3 class="ab-h">${T('O set B completo','The full set B')}</h3>
     ${carHTML(p,l)}
   </div>
 
   <div class="ab-sec">
-    <h3 class="ab-h">${T('Quem votou','Who voted')}</h3>
-    <div class="ab-box pl-aud" id="pl-aud">
-      <div><h4>${T('IDADE','AGE')}</h4>${[['35–44',37],['45–54',33],['55–65',18],['66+',10]].map(r=>`<div class="r"><span>${r[0]}</span><div class="t"><i data-w="${r[1]}"></i></div><b>${r[1]}%</b></div>`).join('')}</div>
-      <div><h4>${T('RENDA ANUAL','ANNUAL INCOME')}</h4>${[['< $50k',33],['$50–99k',41],['$100k+',25]].map(r=>`<div class="r"><span>${r[0]}</span><div class="t"><i data-w="${r[1]}"></i></div><b>${r[1]}%</b></div>`).join('')}</div>
-      <div><h4>AMAZON PRIME</h4>${[[T('Membros','Members'),78],[T('Não membros','Non-members'),21]].map(r=>`<div class="r"><span>${r[0]}</span><div class="t"><i data-w="${r[1]}"></i></div><b>${r[1]}%</b></div>`).join('')}</div>
-    </div>
+    <h3 class="ab-h">${T('Por que o set B ganhou','Why set B won')}</h3>
+    <p class="ab-p">${T('Cada pessoa precisou explicar a escolha. Alguns trechos dos comentários de quem votou no set B:','Each person had to explain their choice. A few excerpts from the comments of those who voted for set B:')}</p>
+    <div class="pl-q">${qs('B')}</div>
   </div>
 
   <div class="ab-sec">
-    <h3 class="ab-h">${T('O que elas disseram','What they said')}</h3>
-    <p class="ab-p">${T('A pesquisa pede que cada pessoa explique a escolha. Alguns trechos dos comentários, dos dois lados:','The poll asks each person to explain their choice. A few excerpts from the comments, from both sides:')}</p>
-    <div class="pl-q">
-      <div><h4><i style="background:var(--sB)"></i>${T('Por que o B ganhou','Why B won')}</h4>${qs('B')}</div>
-      <div><h4><i style="background:var(--sA)"></i>${T('O que o A fez bem','What A did well')}</h4>${qs('A')}</div>
-    </div>
-  </div>
-
-  <div class="ab-sec">
-    <h3 class="ab-h">${T('O que a pesquisa mostrou','What the poll showed')}</h3>
-    <p class="ab-p">${T('Fundo escuro, letra grande em branco e fotos de gente usando o produto foram os motivos mais repetidos a favor do B. Quem votou no A queria uma explicação técnica de como a luz age na pele, e é um recado importante: no B, essa explicação aparece em uma imagem só. Nos próximos sets, vale manter o contraste e o estilo de vida, e dar mais espaço ao "como funciona".','Dark backgrounds, big white type and photos of people using the product were the reasons repeated most in favor of B. Those who voted for A wanted a technical explanation of how the light works on the skin, and that is a useful note: in B, that explanation appears in a single image. In the next sets, I would keep the contrast and lifestyle feel, and give more room to "how it works".')}</p>
+    <h3 class="ab-h">${T('O que funcionou','What worked')}</h3>
+    <p class="ab-p">${T('Fundo escuro, letra grande em branco e fotos de gente usando o produto foram os motivos mais repetidos a favor do set B: mais contraste, leitura rápida e uma cena com a qual a cliente se identifica. É a base que levo para os próximos sets da Lifepro.','Dark backgrounds, big white type and photos of people using the product were the reasons repeated most in favor of set B: more contrast, quick reading and a scene the shopper can relate to. It is the base I take into the next Lifepro sets.')}</p>
   </div>`;
 }
 function initPoll(p,l){
@@ -1693,15 +1656,12 @@ function initPoll(p,l){
   }));
   const pr=document.getElementById('pl-prob');
   inView(pr,()=>{pr.querySelector('.pa').style.width='37.75%';pr.querySelector('.pb').style.width='62.25%'});
-  const au=document.getElementById('pl-aud');
-  inView(au,()=>au.querySelectorAll('i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%'));
   const ia=document.getElementById('pl-a'),ib=document.getElementById('pl-b'),cap=document.getElementById('pl-cap');
   const show=i=>{const x=p.pairs[i];ia.src=img(x.a);ib.src=img(x.b);
     cap.innerHTML=`<p class="a"><b>SET A</b>${x.c[l][0]}</p><p class="b"><b>SET B</b>${x.c[l][1]}</p>`;
     document.querySelectorAll('#pl-ba-tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));if(window.noWidows)noWidows(cap)};
   document.querySelectorAll('#pl-ba-tabs button').forEach(b=>b.onclick=()=>show(+b.dataset.i));
   show(0);initBA(document.getElementById('pl-ba'));
-  const cnt=document.getElementById('pl-cnt');inView(cnt,()=>cnt.classList.add('in'));
   const car=document.querySelector('#detail .car');if(car)initCar(car);
 }
 function initAB(p,l){
