@@ -339,6 +339,8 @@ nav a.cur::after{width:100%}
 .count-row .grp .k b{font-family:'Caveat',cursive;font-size:1.6rem;font-weight:700;margin-left:auto;line-height:1}
 .count-row .sq{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
 .count-row .sq.sq11{grid-template-columns:repeat(11,1fr)}
+.count-row .sq.sq9{grid-template-columns:repeat(9,1fr)}
+@media(max-width:600px){.count-row .sq.sq9{grid-template-columns:repeat(5,1fr)}}
 @media(max-width:600px){.count-row .sq.sq11{grid-template-columns:repeat(6,1fr)}}
 .count-row .sq img,.count-row .sq .empty{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 .count-row .sq img{box-shadow:2px 3px 8px var(--shadow);opacity:0;transform:translateY(12px) rotate(-4deg);transition:opacity .45s,transform .45s}
@@ -1059,11 +1061,19 @@ const PROJECTS={
     poll:true,
     label:{pt:'E-commerce · Pesquisa com consumidores · Amazon',en:'E-commerce · Consumer research · Amazon'},
     title:'Lifepro Bioheal — Pesquisa de imagens',
-    lead:{pt:'Antes de subir o set do painel de luz vermelha Bioheal, a Lifepro colocou dois conjuntos de imagens para 151 consumidoras escolherem e explicarem o porquê. O meu set, o B, levou 62% dos votos, com 99,67% de certeza estatística.',
-          en:'Before the Bioheal red light panel set went live, Lifepro put two image sets in front of 151 shoppers and asked them to pick one and explain why. My set, B, took 62% of the votes, with 99.67% statistical certainty.'},
+    lead:{pt:'Antes de subir o set do painel de luz vermelha Bioheal, a Lifepro colocou dois conjuntos de imagens para 151 consumidoras escolherem e explicarem o porquê. O set B levou 62% dos votos, com 99,67% de certeza estatística.',
+          en:'Before the Bioheal red light panel set went live, Lifepro put two image sets in front of 151 shoppers and asked them to pick one and explain why. Set B took 62% of the votes, with 99.67% statistical certainty.'},
     info:{pt:[['Cliente','Lifepro'],['Produto','Bioheal Red Light Panel'],['Atuação','Design · Imagens secundárias'],['Pesquisa','ProductPinion · 151 votos']],
           en:[['Client','Lifepro'],['Product','Bioheal Red Light Panel'],['Role','Design · Secondary images'],['Research','ProductPinion · 151 votes']]},
     setA:Array.from({length:8},(_,i)=>`bioheal-a-${String(i+1).padStart(2,'0')}`),
+    pairs:[{pt:'Abertura',en:'Opening',a:'bioheal-a-01.jpg',b:'bioheal-b-01.jpg',c:{pt:['Foto de uso em fundo claro, com o nome do produto no título e três ícones de benefício.','Cena de rotina em fundo escuro, com título curto, dois benefícios e a promessa de 10 minutos por dia.'],en:['A usage photo on a light background, with the product name as the headline and three benefit icons.','A routine scene on a dark background, with a short headline, two benefits and the promise of 10 minutes a day.']}},
+           {pt:'Versatilidade',en:'Versatility',a:'bioheal-a-02.jpg',b:'bioheal-b-02.jpg',c:{pt:['Quatro fotos pequenas, cada uma com um argumento de diferença: especialistas, potência, suporte e durabilidade.','Uma frase só, "Face to body", e uma cena maior mostrando onde o painel pode ser usado.'],en:['Four small photos, each with a differentiation claim: experts, power, support and durability.','A single line, "Face to body", and a larger scene showing where the panel can be used.']}},
+           {pt:'Medidas',en:'Size',a:'bioheal-a-03.jpg',b:'bioheal-b-09.jpg',c:{pt:['Painel de lado, com as dimensões desenhadas ao redor e o total de LEDs no título.','Painel de frente, com as medidas na lateral e os 90 LEDs em destaque no canto.'],en:['Panel seen from the side, with dimensions drawn around it and the LED total in the headline.','Panel seen from the front, with measurements on the side and the 90 LEDs highlighted in the corner.']}},
+           {pt:'Como funciona',en:'How it works',a:'bioheal-a-04.jpg',b:'bioheal-b-07.jpg',c:{pt:['Esquema das camadas da pele, com os comprimentos de onda de 660 e 850 nm em duas colunas.','Os três modos de luz no topo e as camadas da pele em perspectiva, com a luz atravessando cada uma.'],en:['Skin-layer diagram, with the 660 and 850 nm wavelengths in two columns.','The three light modes on top and the skin layers in perspective, with the light passing through each one.']}},
+           {pt:'Rotina',en:'Routine',a:'bioheal-a-05.jpg',b:'bioheal-b-05.jpg',c:{pt:['"Eleve sua rotina": foto de uso e uma coluna de ícones com cinco benefícios.','"Do seu jeito": duas fotos de posições de uso e uma legenda curta, sem ícones.'],en:['"Elevate your routine": a usage photo and a column of icons with five benefits.','"Your way": two photos of ways to set it up and a short caption, with no icons.']}},
+           {pt:'Irradiância',en:'Irradiance',a:'bioheal-a-06.jpg',b:'bioheal-b-03.jpg',c:{pt:['Gráfico de distância com quatro faixas de cobertura e os valores de irradiância.','O painel inteiro de frente e dois números grandes: na superfície e a 15 cm de distância.'],en:['A distance chart with four coverage bands and the irradiance values.','The whole panel from the front and two big numbers: at the surface and at 6 inches.']}},
+           {pt:'Kit',en:'Kit',a:'bioheal-a-08.jpg',b:'bioheal-b-06.jpg',c:{pt:['Foto de uso com o kit de pendurar em um selo no canto.','Todos os itens da caixa legendados ao redor do painel: cabos, óculos, kit de pendurar e fonte.'],en:['A usage photo with the hanging kit in a badge in the corner.','Every item in the box labeled around the panel: cables, eyewear, hanging kit and power cable.']}}],
+    images:Array.from({length:9},(_,i)=>`bioheal-b-${String(i+1).padStart(2,'0')}.jpg`),
     setB:Array.from({length:9},(_,i)=>`bioheal-b-${String(i+1).padStart(2,'0')}`)
   },
   sculpt:{
@@ -1604,7 +1614,7 @@ function pollHTML(p,l){
   return `
   <div class="ab-sec">
     <div class="kpis pl-kpis">
-      ${kpi('0%',T('PREFERIRAM O MEU SET','PICKED MY SET'),T('94 de 151 votos','94 of 151 votes'),'data-to="62.25" data-dec="0" data-suf="%"')}
+      ${kpi('0%',T('PREFERIRAM O SET B','PICKED SET B'),T('94 de 151 votos','94 of 151 votes'),'data-to="62.25" data-dec="0" data-suf="%"')}
       ${kpi('0%',T('CERTEZA ESTATÍSTICA','STATISTICAL CERTAINTY'),T('segundo a plataforma','per the platform'),'data-to="99.67" data-dec="2" data-suf="%"')}
       ${kpi('+0%',T('B ESCOLHIDO A MAIS QUE A','B CHOSEN OVER A'),T('94 votos contra 57','94 votes vs 57'),'data-to="64.9" data-dec="0" data-suf="%" data-pre="+"')}
       ${kpi('0',T('CONSUMIDORAS','SHOPPERS'),T('todas mulheres, 78% Prime','all women, 78% Prime'),'data-to="151" data-dec="0"')}
@@ -1613,22 +1623,42 @@ function pollHTML(p,l){
 
   <div class="ab-sec">
     <h3 class="ab-h">${T('Quem ganhou?','Who won?')}</h3>
-    <p class="ab-p">${T('Cada participante viu os dois conjuntos de imagens inteiros e escolheu um, explicando o motivo. O set A tem 8 imagens, com fundo claro e mais texto técnico. O set B, o meu, tem 9 imagens, com fundo escuro, letra grande e fotos de uso.','Each participant saw both full image sets and picked one, explaining why. Set A has 8 images, with a light background and more technical text. Set B, mine, has 9 images, with a dark background, big type and photos of the product in use.')}</p>
+    <p class="ab-p">${T('Cada participante viu os dois conjuntos de imagens inteiros e escolheu um, explicando o motivo. O set A tem 8 imagens, com fundo claro e mais texto técnico. O set B tem 9 imagens, com fundo escuro, letra grande e fotos de uso.','Each participant saw both full image sets and picked one, explaining why. Set A has 8 images, with a light background and more technical text. Set B has 9 images, with a dark background, big type and photos of the product in use.')}</p>
     <div class="ab-box prob" id="pl-prob">
-      <div class="row"><span>${T('Set A','Set A')}</span><span>${T('Set B (meu)','Set B (mine)')}</span></div>
+      <div class="row"><span>${T('Set A','Set A')}</span><span>Set B</span></div>
       <div class="bar"><span class="pa">37,75%</span><span class="pb">62,25%</span></div>
       <p class="ab-note">${T('Resultado da pesquisa de imagens na plataforma ProductPinion: 57 votos para o A e 94 para o B.','Result of the image poll on the ProductPinion platform: 57 votes for A and 94 for B.')}</p>
     </div>
   </div>
 
-  <div class="ab-sec pl-sets" id="pl-sets" data-v="B">
-    <h3 class="ab-h">${T('Os dois sets, lado a lado','The two sets, side by side')}</h3>
-    <div class="ab-box">
-      <div class="tabs" id="pl-tabs"><button data-v="B" class="on">${T('B · Meu set (9)','B · My set (9)')}</button><button data-v="A">${T('A · Set comparado (8)','A · Compared set (8)')}</button></div>
-      <div class="pl-sum"><b id="pl-pct">62%</b><span class="ab-p" style="margin:0" id="pl-cap"></span></div>
-      <div class="pl-grid" id="pl-grid"></div>
-      <p class="ab-note">${T('Clique numa imagem para ampliar.','Click an image to enlarge.')}</p>
+  <div class="ab-sec">
+    <h3 class="ab-h">${T('Set A e set B, tema por tema','Set A and set B, topic by topic')}</h3>
+    <p class="ab-p">${T('Escolha um tema e arraste a linha para comparar:','Pick a topic and drag the line to compare:')}</p>
+    <div class="ba-wrap">
+      <div class="ba" id="pl-ba"><div class="in">
+        <img class="before" id="pl-a" alt="${T('set A','set A')}"><img class="after" id="pl-b" alt="${T('set B','set B')}">
+        <span class="line"></span><span class="knob">↔</span>
+        <span class="tag l">Set A</span><span class="tag r">Set B</span>
+        <input type="range" min="0" max="100" value="50" aria-label="${T('comparar o set A e o set B','compare set A and set B')}">
+      </div></div>
+      <div>
+        <div class="tabs" id="pl-ba-tabs">${p.pairs.map((x,i)=>`<button data-i="${i}" class="${i?'':'on'}">${x[l]}</button>`).join('')}</div>
+        <div id="pl-cap" class="ba-cap"></div>
+      </div>
     </div>
+  </div>
+
+  <div class="ab-sec">
+    <h3 class="ab-h">${T('8 imagens contra 9','8 images against 9')}</h3>
+    <div class="ab-box count-row" id="pl-cnt">
+      <div class="grp"><div class="k"><i style="background:var(--sA)"></i>SET A<b>8</b></div><div class="sq sq9">${p.setA.map((n,i)=>`<img data-zoom="imagens/web/${n}.webp" src="imagens/thumbs/${n}-600.webp" alt="" loading="lazy" style="transition-delay:${i*.06}s;cursor:zoom-in">`).join('')}${'<span class="empty"></span>'}</div></div>
+      <div class="grp"><div class="k"><i style="background:var(--sB)"></i>SET B<b>9</b></div><div class="sq sq9">${p.setB.map((n,i)=>`<img data-zoom="imagens/web/${n}.webp" src="imagens/thumbs/${n}-600.webp" alt="" loading="lazy" style="transition-delay:${.35+i*.05}s;cursor:zoom-in">`).join('')}</div></div>
+    </div>
+  </div>
+
+  <div class="ab-sec">
+    <h3 class="ab-h">${T('O set B completo','The full set B')}</h3>
+    ${carHTML(p,l)}
   </div>
 
   <div class="ab-sec">
@@ -1650,7 +1680,7 @@ function pollHTML(p,l){
   </div>
 
   <div class="ab-sec">
-    <h3 class="ab-h">${T('O que levo disso','What I take from it')}</h3>
+    <h3 class="ab-h">${T('O que a pesquisa mostrou','What the poll showed')}</h3>
     <p class="ab-p">${T('Fundo escuro, letra grande em branco e fotos de gente usando o produto foram os motivos mais repetidos a favor do B. Quem votou no A queria uma explicação técnica de como a luz age na pele, e é um recado importante: no B, essa explicação aparece em uma imagem só. Nos próximos sets, vale manter o contraste e o estilo de vida, e dar mais espaço ao "como funciona".','Dark backgrounds, big white type and photos of people using the product were the reasons repeated most in favor of B. Those who voted for A wanted a technical explanation of how the light works on the skin, and that is a useful note: in B, that explanation appears in a single image. In the next sets, I would keep the contrast and lifestyle feel, and give more room to "how it works".')}</p>
   </div>`;
 }
@@ -1665,16 +1695,14 @@ function initPoll(p,l){
   inView(pr,()=>{pr.querySelector('.pa').style.width='37.75%';pr.querySelector('.pb').style.width='62.25%'});
   const au=document.getElementById('pl-aud');
   inView(au,()=>au.querySelectorAll('i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%'));
-  const box=document.getElementById('pl-sets'),grid=document.getElementById('pl-grid'),pct=document.getElementById('pl-pct'),cap=document.getElementById('pl-cap');
-  const draw=v=>{
-    const list=v==='A'?p.setA:p.setB;box.dataset.v=v;
-    grid.innerHTML=list.map((n,i)=>`<figure data-zoom="imagens/web/${n}.webp"><i>${i+1}</i><img src="imagens/thumbs/${n}-600.webp" alt="${T('Set','Set')} ${v}, ${T('imagem','image')} ${i+1}" loading="lazy" decoding="async"></figure>`).join('');
-    pct.textContent=v==='A'?'37,75%':'62,25%';if(l==='en')pct.textContent=v==='A'?'37.75%':'62.25%';
-    cap.textContent=v==='A'?T('dos votos: fundo claro, mais texto técnico, 8 imagens.','of the votes: light background, more technical text, 8 images.'):T('dos votos: fundo escuro, letra grande, fotos de uso, 9 imagens.','of the votes: dark background, big type, photos in use, 9 images.');
-    document.querySelectorAll('#pl-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  };
-  document.querySelectorAll('#pl-tabs button').forEach(b=>b.onclick=()=>draw(b.dataset.v));
-  draw('B');
+  const ia=document.getElementById('pl-a'),ib=document.getElementById('pl-b'),cap=document.getElementById('pl-cap');
+  const show=i=>{const x=p.pairs[i];ia.src=img(x.a);ib.src=img(x.b);
+    cap.innerHTML=`<p class="a"><b>SET A</b>${x.c[l][0]}</p><p class="b"><b>SET B</b>${x.c[l][1]}</p>`;
+    document.querySelectorAll('#pl-ba-tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));if(window.noWidows)noWidows(cap)};
+  document.querySelectorAll('#pl-ba-tabs button').forEach(b=>b.onclick=()=>show(+b.dataset.i));
+  show(0);initBA(document.getElementById('pl-ba'));
+  const cnt=document.getElementById('pl-cnt');inView(cnt,()=>cnt.classList.add('in'));
+  const car=document.querySelector('#detail .car');if(car)initCar(car);
 }
 function initAB(p,l){
   const T=(pt,en)=>l==='en'?en:pt;
