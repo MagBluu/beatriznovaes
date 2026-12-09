@@ -27,7 +27,8 @@
   --label-text:#5a438a;    /* mesmo tom de --lilac-deep, escurecido p/ passar WCAG AA sobre a fita translúcida */
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
+img,video,svg{max-width:100%}
 body{background:var(--paper);color:var(--ink);font-family:'Archivo',sans-serif;overflow-x:hidden;position:relative}
 /* textura de papel craft */
 body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.55;
@@ -63,7 +64,7 @@ nav a:hover::after{width:100%}
 .lang button.active{color:var(--card)}
 .lang .ind{background:var(--lilac-deep)}
 .nav-toggle{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--ink)}
-@media(max-width:780px){nav ul{display:none;position:absolute;top:100%;right:5vw;background:var(--card);flex-direction:column;gap:14px;padding:20px 28px;border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}nav ul.open{display:flex}.nav-toggle{display:block}}
+@media(max-width:1000px){nav ul{display:none;position:absolute;top:100%;right:5vw;background:var(--card);flex-direction:column;gap:14px;padding:20px 28px;border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}nav ul.open{display:flex}.nav-toggle{display:block}}
 
 /* ---- hero ---- */
 .hero{min-height:100vh;display:flex;align-items:center;padding:130px 5vw 90px;position:relative}
@@ -117,6 +118,7 @@ section{padding:100px 5vw;position:relative}
 .photo-stack .clip{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:34px;height:60px;border:4px solid #b9b2a3;border-radius:14px;border-bottom:none;height:42px;z-index:6}
 .photo-stack .mini{position:absolute;right:-18px;bottom:40px;width:120px;background:var(--card);padding:8px 8px 26px;box-shadow:3px 5px 14px var(--shadow);transform:rotate(7deg);z-index:7}
 .photo-stack .mini img{width:100%;display:block}
+@media(max-width:820px){.photo-stack .mini{right:-6px;width:min(120px,30vw)}}
 .tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
 .tags span{font-family:'Special Elite',monospace;border:1.5px solid var(--ink);padding:6px 13px;font-size:.74rem;letter-spacing:.04em;background:var(--card);transition:.2s;cursor:default}
 .tags span:nth-child(2n){transform:rotate(-1.5deg)}
@@ -165,8 +167,9 @@ section{padding:100px 5vw;position:relative}
 .c-xl .xl-d{font-family:'Archivo',sans-serif!important;font-size:1rem!important;color:var(--ink-soft)!important;letter-spacing:0!important;line-height:1.6;max-width:42ch}
 .c-xl .xl-go{display:inline-block;margin-top:18px;font-family:'Special Elite',monospace;font-size:.8rem;border-bottom:2px solid var(--gold);padding-bottom:2px}
 @media(max-width:900px){.c-xl{grid-template-columns:1fr;gap:6px}.c-xl .meta{padding:10px 4px 4px}}
-@media(max-width:900px){.c-lg{grid-column:span 12}.c-md,.c-sm{grid-column:span 6}}
-@media(max-width:560px){.c-md,.c-sm,.c-lg{grid-column:span 12}}
+@media(max-width:1100px){.work-grid{gap:24px}}
+@media(max-width:900px){.c-lg{grid-column:span 6}.c-md,.c-sm{grid-column:span 4}.card .meta h3{font-size:.95rem}}
+@media(max-width:720px){.work-grid{column-gap:0;row-gap:28px}.c-xl,.c-lg,.c-md,.c-sm{grid-column:span 12}}
 
 /* ---- writer (blackout poetry strip) ---- */
 .writer{background:var(--ink);color:var(--card);text-align:center;position:relative}
@@ -235,6 +238,8 @@ p,li,.lead,.bk-p,.ab-p,.ab-note,.rl>span,.fb blockquote p,.d-quote p{text-wrap:p
 .card.archive.strip{justify-content:center}
 .arch-in{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;justify-content:center;text-align:center}
 .arch-in h3{line-height:1}
+.work-grid>*{min-width:0}
+@media(max-width:720px){.card.archive.strip{padding:22px 18px;min-height:100px}.arch-in,.arch-in h3{min-width:0;max-width:100%;white-space:normal;line-height:1.1}.card.archive h3{font-size:1.7rem}}
 .arch-in .arch-arr{display:inline-block;font-family:'Caveat',cursive;line-height:1;transition:transform .3s}
 .card.archive.strip:hover .arch-arr{transform:translate(4px,-4px)}
 .arch-in p{margin:0;line-height:1;letter-spacing:.12em}
@@ -266,7 +271,7 @@ nav.ink{background:rgba(43,39,34,.94);box-shadow:0 1px 0 rgba(247,243,234,.12)}
 nav.lilac{background:rgba(106,79,163,.96);box-shadow:none}
 nav.ink .logo,nav.lilac .logo,nav.ink .nav-toggle,nav.lilac .nav-toggle{color:var(--card)}
 nav.ink .logo b{color:var(--gold)}nav.lilac .logo b{color:var(--gold)}
-@media(min-width:781px){nav.ink ul a,nav.lilac ul a{color:var(--card)}}
+@media(min-width:1001px){nav.ink ul a,nav.lilac ul a{color:var(--card)}}
 nav.ink a::after,nav.lilac a::after{background:var(--gold)}
 nav.ink .lang,nav.lilac .lang{border-color:var(--card);background:transparent}
 nav.ink .lang button,nav.lilac .lang button{color:var(--card)}
@@ -812,7 +817,7 @@ button:active,.copy:active,.arr:active{transform:scale(.96)}
   <div class="work-grid">
     <div class="card c-xl reveal" onclick="openDetail('spin')">
       <span class="tape" style="left:46%"></span>
-      <div class="thumb" style="background:#d0bda8"><img src="imagens/thumbs/spin-thumb-900.webp" srcset="imagens/thumbs/spin-thumb-600.webp 600w, imagens/thumbs/spin-thumb-900.webp 900w, imagens/thumbs/spin-thumb-1200.webp 1200w, imagens/thumbs/spin-thumb-1800.webp 1800w" sizes="(max-width:900px) 92vw, 55vw" width="1200" height="900" decoding="async" alt="Lifepro Spinergy — antes e depois" loading="lazy">
+      <div class="thumb" style="background:#e4dcc9"><img src="imagens/thumbs/spin-capa-900.webp" srcset="imagens/thumbs/spin-capa-600.webp 600w, imagens/thumbs/spin-capa-900.webp 900w, imagens/thumbs/spin-capa-1200.webp 1200w, imagens/thumbs/spin-capa-1800.webp 1800w" sizes="(max-width:900px) 92vw, 55vw" width="1200" height="900" decoding="async" alt="Lifepro Spinergy: set de imagens de 2025 versus o de 2026" loading="lazy">
         <span class="badge"><b>+73%</b> <span data-pt>conversão</span><span data-en>conversion</span></span></div>
       <div class="meta">
         <p class="xl-k"><span data-pt>LIDERANÇA DE DESIGN · AMAZON · TESTE A/B</span><span data-en>DESIGN LEADERSHIP · AMAZON · A/B TEST</span></p>
@@ -823,19 +828,18 @@ button:active,.copy:active,.arr:active{transform:scale(.96)}
     </div>
     <div class="card c-lg reveal" onclick="openDetail('sculpt')">
       <span class="tape gold"></span>
-      <div class="thumb" style="background:#c9bdb1"><img src="imagens/thumbs/sculpt-ab-thumb-900.webp" srcset="imagens/thumbs/sculpt-ab-thumb-600.webp 600w, imagens/thumbs/sculpt-ab-thumb-900.webp 900w, imagens/thumbs/sculpt-ab-thumb-1200.webp 1200w" sizes="(max-width:700px) 92vw, 46vw" width="1200" height="900" decoding="async" alt="Lifepro SculptTrainer — teste A/B quadrada vs vertical" loading="lazy">
+      <div class="thumb" style="background:#e4dcc9"><img src="imagens/thumbs/sculpt-capa-900.webp" srcset="imagens/thumbs/sculpt-capa-600.webp 600w, imagens/thumbs/sculpt-capa-900.webp 900w, imagens/thumbs/sculpt-capa-1200.webp 1200w" sizes="(max-width:700px) 92vw, 46vw" width="1200" height="900" decoding="async" alt="Lifepro SculptTrainer: imagem quadrada versus vertical" loading="lazy">
         <span class="badge"><b>+32,6%</b> <span data-pt>conversão</span><span data-en>conversion</span></span></div>
       <div class="meta"><h3><span data-pt>Lifepro SculptTrainer — Teste A/B</span><span data-en>Lifepro SculptTrainer — A/B Test</span></h3><p><span data-pt>AMAZON · QUADRADA VS VERTICAL · RESULTADOS</span><span data-en>AMAZON · SQUARE VS VERTICAL · RESULTS</span></p></div>
     </div>
     <div class="card c-lg reveal" onclick="openDetail('bioheal')">
       <span class="tape"></span>
-      <div class="thumb" style="background:#1a141e"><img src="imagens/thumbs/bioheal-poll-thumb-900.webp" srcset="imagens/thumbs/bioheal-poll-thumb-600.webp 600w, imagens/thumbs/bioheal-poll-thumb-900.webp 900w, imagens/thumbs/bioheal-poll-thumb-1200.webp 1200w" sizes="(max-width:700px) 92vw, 46vw" width="1200" height="900" decoding="async" alt="Lifepro Bioheal: dois sets de imagens comparados em pesquisa com consumidoras" loading="lazy">
-        <span class="badge"><b>62%</b> <span data-pt>preferiram</span><span data-en>preferred</span></span></div>
+      <div class="thumb" style="background:#e4dcc9"><img src="imagens/thumbs/bioheal-capa-900.webp" srcset="imagens/thumbs/bioheal-capa-600.webp 600w, imagens/thumbs/bioheal-capa-900.webp 900w, imagens/thumbs/bioheal-capa-1200.webp 1200w" sizes="(max-width:700px) 92vw, 46vw" width="1200" height="900" decoding="async" alt="Lifepro Bioheal: set A (38%) versus set B (62%)" loading="lazy"></div>
       <div class="meta"><h3><span data-pt>Lifepro Bioheal — Pesquisa de imagens</span><span data-en>Lifepro Bioheal — Image Poll</span></h3><p><span data-pt>AMAZON · 151 CONSUMIDORAS · RESULTADOS</span><span data-en>AMAZON · 151 SHOPPERS · RESULTS</span></p></div>
     </div>
     <div class="card c-lg reveal" onclick="openDetail('mighty')">
       <span class="tape"></span>
-      <div class="thumb" style="background:#81886e"><img src="imagens/thumbs/mighty-02-900.webp" srcset="imagens/thumbs/mighty-02-600.webp 600w, imagens/thumbs/mighty-02-900.webp 900w, imagens/thumbs/mighty-02-1200.webp 1200w" sizes="(max-width:700px) 92vw, 46vw" width="1200" height="900" decoding="async" alt="Mighty Bounce" loading="lazy"><span class="badge"><b>+34%</b> <span data-pt>conversão</span><span data-en>conversion</span></span></div>
+      <div class="thumb" style="background:#e4dcc9"><img src="imagens/thumbs/mighty-capa-900.webp" srcset="imagens/thumbs/mighty-capa-600.webp 600w, imagens/thumbs/mighty-capa-900.webp 900w, imagens/thumbs/mighty-capa-1200.webp 1200w" sizes="(max-width:700px) 92vw, 46vw" width="1200" height="900" decoding="async" alt="Joyberri Mighty Bounce: listing de 2024 versus o de 2025" loading="lazy"><span class="badge"><b>+34%</b> <span data-pt>conversão</span><span data-en>conversion</span></span></div>
       <div class="meta"><h3>Joyberri — Mighty Bounce</h3><p><span data-pt>LISTING UPDATE · RESULTADOS</span><span data-en>LISTING UPDATE · RESULTS</span></p></div>
     </div>
     <div class="card c-lg reveal" onclick="openDetail('upsurge')">
